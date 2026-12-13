@@ -107,11 +107,8 @@ function heroPick(now) {
     });
     return Object.values(agg).sort((a, b) => b.sum - a.sum)[0].best;
   }
-  // resting state: the most recent confident LIVE detection ("last detected …").
-  // Only LIVE records here — never the SEED samples — so the Live hero never
-  // headlines 10-day-old demo data. It stays in the "Listening…" state until a
-  // real node detection arrives. (Seed still powers Analytics / History / KPIs.)
-  const conf = LIVE.filter((r) => r.confidence >= DISPLAY_FLOOR);
+  // resting state: the most recent confident detection ("last detected …")
+  const conf = all().filter((r) => r.confidence >= DISPLAY_FLOOR);
   return conf.sort((a, b) => ts(b) - ts(a))[0] || null;
 }
 
@@ -119,12 +116,8 @@ function renderHero(now) {
   const r = heroPick(now);
   const h = $("hero");
   if (!r) {
-    const online = Object.values(NODES).filter((n) => n.online).length;
     h.className = "hero idle";
-    const sub = online
-      ? "No wildlife or threats detected yet — play a sound near the node"
-      : "No node online — start a node to begin monitoring";
-    h.innerHTML = `<div class="pulse"></div><div class="idle-t">Listening — no detections yet</div><div class="idle-s">${sub}</div>`;
+    h.innerHTML = `<div class="pulse"></div><div class="idle-t">Listening…</div><div class="idle-s">No wildlife or threats detected right now</div>`;
     return;
   }
   const m = meta(r.species), age = now - ts(r), live = age < 15000;
