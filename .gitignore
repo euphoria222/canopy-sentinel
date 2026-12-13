@@ -1,0 +1,21 @@
+# This repo deploys the dashboard only (app/ + config). Everything below is
+# local-only: big envs, models, datasets, caches, and working dirs.
+venv/
+training_output/
+training/
+.threats_work/
+.qc_cache/
+scripts/
+notebooks/
+species_handoff/
+app/clips/
+app/data/live.jsonl
+
+# stray data files
+*.csv
+
+# Python / OS junk
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store

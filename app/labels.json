@@ -1,0 +1,23 @@
+{
+  "_comment": "Canopy Sentinel label registry. 'kind' routes a detection to the alert path (threat) or the biodiversity analytics (species). Node emits the raw key in the 'species' field; this maps it to display + styling.",
+  "threat": {
+    "chainsaw":     {"display": "Chainsaw",        "icon": "🪚", "color": "#d03b3b", "severity": "critical", "action": "Dispatch patrol — possible illegal logging"},
+    "gunshot":      {"display": "Gunshot",         "icon": "🔫", "color": "#d03b3b", "severity": "critical", "action": "Dispatch patrol — possible poaching"},
+    "handsaw_axe":  {"display": "Handsaw / Axe",   "icon": "🪓", "color": "#ec835a", "severity": "serious",  "action": "Investigate — tree cutting"},
+    "vehicle":      {"display": "Vehicle",         "icon": "🚜", "color": "#ec835a", "severity": "serious",  "action": "Verify — unauthorised entry"},
+    "human_voice":  {"display": "Human Voice",     "icon": "🗣️", "color": "#e8a400", "severity": "warning",  "action": "Note — human presence in core zone"}
+  },
+  "species": {
+    "indianpeafowl":          {"display": "Indian Peafowl",          "icon": "🦚", "color": "#2a78d6"},
+    "junglebabbler":          {"display": "Jungle Babbler",          "icon": "🐦", "color": "#eb6834"},
+    "asiancommontoad":        {"display": "Asian Common Toad",       "icon": "🐸", "color": "#1baf7a"},
+    "whitethroatedkingfisher":{"display": "White-throated Kingfisher","icon": "🐦", "color": "#d79400"},
+    "redventedbulbul":        {"display": "Red-vented Bulbul",       "icon": "🐦", "color": "#d85a8e"},
+    "coppersmithbarbet":      {"display": "Coppersmith Barbet",      "icon": "🐦", "color": "#2a9d3c"}
+  },
+  "nodes": {
+    "node-01": {"name": "Node-01", "zone": "East Boundary", "x": 0.72, "y": 0.38},
+    "node-02": {"name": "Node-02", "zone": "Riverbed",      "x": 0.40, "y": 0.62},
+    "node-03": {"name": "Node-03", "zone": "North Gate",    "x": 0.30, "y": 0.22}
+  }
+}

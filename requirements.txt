@@ -1,0 +1,4 @@
+# The Canopy Sentinel dashboard server (app/server.py) uses ONLY the Python
+# standard library — there are no third-party dependencies to install.
+# This file exists so Python-buildpack hosts (Render, Railway) detect the app
+# as a Python project. Leaving it empty is intentional.

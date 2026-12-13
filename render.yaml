@@ -1,0 +1,11 @@
+# Render Blueprint — one-click deploy of the Forest Command dashboard.
+# In Render: New + → "Blueprint" → pick this repo. Render reads this file,
+# creates the service, and injects $PORT (server.py binds it automatically).
+services:
+  - type: web
+    name: canopy-sentinel
+    runtime: python
+    plan: free
+    buildCommand: ""          # stdlib only — nothing to build or install
+    startCommand: python app/server.py
+    autoDeploy: true

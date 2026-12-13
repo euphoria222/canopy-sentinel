@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Canopy Sentinel</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- top nav -->
+  <header class="nav">
+    <div class="logo">CANOPY<span class="dot">·</span>SENTINEL</div>
+    <nav class="tabs">
+      <a data-tab="live" class="active">Live</a>
+      <a data-tab="analytics">Analytics</a>
+      <a data-tab="history">History</a>
+    </nav>
+    <div class="nav-right">
+      <span class="status-pill" id="navStatus"><span class="d"></span><span id="navStatusTxt">Connecting…</span></span>
+    </div>
+  </header>
+
+  <!-- ===================== LIVE ===================== -->
+  <section class="view" id="view-live">
+    <div class="page-head">
+      <div>
+        <h1>Live Monitor</h1>
+        <div class="sub">Polo Forest, Gujarat — real-time acoustic detection</div>
+      </div>
+      <span class="chip" id="liveNode">● Node —</span>
+    </div>
+
+    <div class="hero idle" id="hero">
+      <div class="pulse"></div>
+      <div class="idle-t">Listening…</div>
+      <div class="idle-s">No wildlife or threats detected right now</div>
+    </div>
+
+    <div class="kpis" id="liveKpis"></div>
+
+    <div class="demo">
+      <span class="lbl">Play real recording:</span>
+      <button class="play" data-play="indianpeafowl">🦚 Peafowl</button>
+      <button class="play" data-play="coppersmithbarbet">🐦 Barbet</button>
+      <button class="play" data-play="whitethroatedkingfisher">🐦 Kingfisher</button>
+      <button class="play" data-play="asiancommontoad">🐸 Toad</button>
+      <button class="play" data-play="junglebabbler">🐦 Babbler</button>
+      <button class="play" data-play="redventedbulbul">🐦 Bulbul</button>
+    </div>
+
+    <div class="demo">
+      <span class="lbl">Play real threat:</span>
+      <button class="threat" data-play="chainsaw">🪚 Chainsaw</button>
+      <button class="threat" data-play="gunshot">🔫 Gunshot</button>
+      <button class="threat" data-play="vehicle">🚜 Vehicle</button>
+      <button class="threat" data-play="human_voice">🗣️ Voice</button>
+      <button id="resetBtn">↺ Reset</button>
+    </div>
+  </section>
+
+  <!-- ===================== ANALYTICS ===================== -->
+  <section class="view hidden" id="view-analytics">
+    <div class="page-head">
+      <div>
+        <h1>Analytics</h1>
+        <div class="sub">Wildlife &amp; threat patterns — last 14 days</div>
+      </div>
+      <div class="filters">
+        <span class="chip">📅 14 days ▾</span>
+        <span class="chip">All nodes ▾</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Threat events</h2>
+      <p class="hint">Detections routed to the alert channel — watch the trend</p>
+      <div class="rule"></div>
+      <div id="chartThreatTrend"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="section">
+        <h2>Threats by type</h2>
+        <p class="hint">What is being detected</p>
+        <div class="rule"></div>
+        <div id="chartThreatType"></div>
+      </div>
+      <div class="section">
+        <h2>Threat activity by hour</h2>
+        <p class="hint">When intrusions happen (0–23h)</p>
+        <div class="rule"></div>
+        <div id="chartHour"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="section">
+        <h2>Biodiversity composition</h2>
+        <p class="hint">Share of species detections</p>
+        <div class="rule"></div>
+        <div id="chartSpecies"></div>
+      </div>
+      <div class="section">
+        <h2>Biodiversity activity</h2>
+        <p class="hint">Daily species-call detections</p>
+        <div class="rule"></div>
+        <div id="chartBioTrend"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="section">
+        <h2>Pilot network &amp; hotspots</h2>
+        <p class="hint">Node locations · ring size = threat volume</p>
+        <div class="rule"></div>
+        <div id="map"></div>
+      </div>
+      <div class="section insights">
+        <h2>Insights</h2>
+        <p class="hint">Auto-generated from the detection log</p>
+        <div class="rule"></div>
+        <ul id="insights"></ul>
+      </div>
+    </div>
+
+    <div class="section insights">
+      <h2>Business case</h2>
+      <p class="hint">Why one node pays off — illustrative ROI</p>
+      <div class="rule"></div>
+      <ul id="roi"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== HISTORY ===================== -->
+  <section class="view hidden" id="view-history">
+    <div class="page-head">
+      <div>
+        <h1>Detection History</h1>
+        <div class="sub">Every detection, newest first</div>
+      </div>
+    </div>
+    <div class="histbar">
+      <div class="seg" id="histFilter">
+        <button class="active" data-f="all">All</button>
+        <button data-f="threat">Threats</button>
+        <button data-f="species">Wildlife</button>
+      </div>
+      <span class="chip" id="histCount">—</span>
+    </div>
+    <table class="hist">
+      <thead><tr><th>Time</th><th>Type</th><th>Species</th><th>Confidence</th><th>Node</th></tr></thead>
+      <tbody id="histBody"></tbody>
+    </table>
+    <div class="hist-empty hidden" id="histEmpty">No detections yet.</div>
+  </section>
+
+  <div class="demo-note" style="display:none"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="tt"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

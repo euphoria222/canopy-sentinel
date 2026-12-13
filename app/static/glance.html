@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canopy Sentinel · Live Listening</title>
+<link rel="stylesheet" href="/static/fonts/gadget-fonts.css">
+<style>
+:root{
+  --ink:#2b2340; --coral:#ff6b3d; --sun:#ffc83d; --teal:#19a7a0; --cream:#fff6e5;
+  --leaf:#1f9d4d; --crit:#e5484d; --serious:#ff6b3d; --warning:#ffc83d;
+  --F:Fredoka,"Trebuchet MS",system-ui,sans-serif;
+  --N:Nunito,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:18px/1.5 var(--N);color:var(--ink);background:var(--cream);
+  -webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:22px 22px 40px}
+
+/* ---- top bar ---- */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 22px}
+.logo{display:flex;align-items:center;gap:9px;font:700 22px var(--F);
+  background:#fff;border:3px solid var(--ink);border-radius:99px;
+  padding:6px 18px 6px 8px;box-shadow:3px 3px 0 var(--ink)}
+.logo svg{width:34px;height:34px;display:block}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:9px;font:800 15px var(--N);
+  background:#fff;border:3px solid var(--ink);border-radius:99px;
+  padding:7px 15px;box-shadow:3px 3px 0 var(--ink)}
+.pill .dot{width:11px;height:11px;border-radius:50%;background:#bdbcc9;border:2px solid var(--ink)}
+.pill.on .dot{background:var(--leaf);animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,157,77,.5)}70%{box-shadow:0 0 0 9px rgba(31,157,77,0)}100%{box-shadow:0 0 0 0 rgba(31,157,77,0)}}
+
+/* ---- hero ---- */
+.hero{background:#fff;border:4px solid var(--ink);border-radius:28px;
+  box-shadow:8px 8px 0 var(--ink);padding:34px;min-height:260px;
+  display:flex;align-items:center;gap:30px;transition:background .25s,box-shadow .25s;position:relative;overflow:hidden}
+.hero.idle{flex-direction:column;justify-content:center;text-align:center;gap:16px}
+.hero.pop{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
+
+/* idle blob */
+.blob{width:120px;height:120px;position:relative;flex:none}
+.blob .b{position:absolute;inset:0;background:var(--sun);border:4px solid var(--ink);
+  border-radius:42% 58% 55% 45%/50% 42% 58% 50%;box-shadow:6px 6px 0 var(--ink);animation:mo 9s ease-in-out infinite}
+.blob .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+@keyframes mo{50%{border-radius:55% 45% 42% 58%/45% 58% 42% 55%}}
+.idle-t{font:700 30px var(--F)}
+.idle-s{color:#6b6080;font-weight:700;margin-top:-4px}
+.idle-hint{display:inline-flex;align-items:center;gap:8px;background:var(--cream);
+  border:3px solid var(--ink);border-radius:99px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+
+/* detection layout */
+.icwrap{width:150px;height:150px;flex:none;position:relative}
+.icwrap .b{position:absolute;inset:0;border:4px solid var(--ink);border-radius:30px;
+  box-shadow:6px 6px 0 var(--ink);background:var(--acc);display:grid;place-items:center}
+.icwrap .em{font-size:86px;line-height:1;animation:bob 2.8s ease-in-out infinite}
+.detail{flex:1;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font:900 14px var(--N);
+  text-transform:uppercase;letter-spacing:.8px;color:#fff;background:var(--acc);
+  border:3px solid var(--ink);border-radius:99px;padding:4px 13px;box-shadow:3px 3px 0 var(--ink)}
+.name{font:700 clamp(38px,6vw,62px)/1 var(--F);margin:14px 0 8px;letter-spacing:-.5px;word-break:break-word}
+.meta{color:#6b6080;font-weight:800;font-size:16px}
+.action{margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:3px solid var(--ink);border-radius:14px;padding:9px 15px;
+  font-weight:900;font-size:16px;color:var(--acc);box-shadow:4px 4px 0 var(--ink)}
+.conf{flex:none;text-align:center;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.conf .v{font:700 64px var(--F);line-height:.9;color:var(--acc)}
+.conf .l{font-weight:900;font-size:13px;color:#6b6080;text-transform:uppercase;letter-spacing:.8px;margin-top:6px}
+.hero.threat{background:#fff4f1}
+.hero.threat .conf .v{color:var(--crit)}
+
+/* ---- stat tiles ---- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.tile{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+.tile b{display:block;font:700 34px var(--F);line-height:1}
+.tile span{font-weight:800;color:#6b6080;font-size:14px}
+.tile.danger{background:#fff4f1}.tile.danger b{color:var(--crit)}
+.tile.nature b{color:var(--leaf)}
+
+/* ---- recent ---- */
+.recent{margin-top:26px}
+.recent h2{font:700 22px var(--F);margin:0 0 12px}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{display:flex;align-items:center;gap:13px;background:#fff;border:3px solid var(--ink);
+  border-radius:16px;padding:10px 15px;box-shadow:4px 4px 0 var(--ink)}
+.chip .e{font-size:26px;flex:none}
+.chip .nm{font:700 19px var(--F)}
+.chip .sp{flex:1}
+.chip .tg{font:900 11px var(--N);text-transform:uppercase;letter-spacing:.6px;color:#fff;
+  background:var(--acc);border:2px solid var(--ink);border-radius:99px;padding:2px 9px}
+.chip .tm{font-weight:800;color:#6b6080;font-size:14px;flex:none}
+.empty{color:#6b6080;font-weight:700;background:#fff;border:3px dashed var(--ink);border-radius:16px;padding:22px;text-align:center}
+
+footer{text-align:center;margin-top:30px;color:#6b6080;font-weight:800;font-size:13px}
+
+@media(max-width:640px){
+  .hero{flex-direction:column;text-align:center;gap:18px}
+  .conf{flex-direction:row;gap:10px;align-items:baseline;justify-content:center}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 3c-9 6-12 13-12 20a12 12 0 0 0 24 0c0-7-3-14-12-20z" fill="#1f9d4d" stroke="#2b2340" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M32 14c-4 4-5 8-5 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <rect x="14" y="44" width="36" height="15" rx="7.5" fill="#19a7a0" stroke="#2b2340" stroke-width="3.2"/>
+        <path d="M20 51h4M28 48v6M34 50v4M40 47v9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      Canopy Sentinel
+    </span>
+    <span class="spacer"></span>
+    <span class="pill" id="status"><span class="dot"></span><span id="statusText">Connecting…</span></span>
+  </div>
+
+  <div class="hero idle" id="hero">
+    <div class="blob"><div class="b"></div><div class="ic">👂</div></div>
+    <div>
+      <div class="idle-t">Listening for the forest…</div>
+      <div class="idle-s">The node is awake and waiting for a sound.</div>
+    </div>
+    <div class="idle-hint">🔊 Play a sound near the mic</div>
+  </div>
+
+  <div class="stats">
+    <div class="tile"><b id="stAll">0</b><span>Heard today</span></div>
+    <div class="tile nature"><b id="stSpecies">0</b><span>Wildlife</span></div>
+    <div class="tile danger"><b id="stThreat">0</b><span>Threats</span></div>
+  </div>
+
+  <div class="recent">
+    <h2>Recent</h2>
+    <div class="chips" id="recent"><div class="empty">Nothing yet — play a call or a chainsaw clip.</div></div>
+  </div>
+
+  <footer id="foot">Canopy Sentinel · live listening demo</footer>
+</div>
+
+<script>
+const API = { bootstrap:"/api/bootstrap", live:"/api/live" };
+let LABELS = {threat:{}, species:{}, nodes:{}};
+let LIVE = [];
+let lastHeroKey = null;
+const SEVC = {critical:"var(--crit)", serious:"var(--serious)", warning:"var(--warning)"};
+const RECENT_WINDOW = 8000;   // ms: a detection is "now" if within this
+const FLOOR = 0.30;
+
+const $ = (id) => document.getElementById(id);
+const ts = (r) => new Date(r.window_start || r.timestamp || 0).getTime();
+
+function info(label){
+  if (LABELS.threat[label])  return {...LABELS.threat[label],  kind:"threat"};
+  if (LABELS.species[label]) return {...LABELS.species[label], kind:"species"};
+  return {display:label, icon:"•", kind:"other"};
+}
+function accentFor(nfo){
+  return nfo.kind === "threat" ? (SEVC[nfo.severity] || "var(--crit)") : "var(--teal)";
+}
+function ago(t){
+  const s = Math.max(0, Math.round((Date.now()-t)/1000));
+  if (s < 2) return "now";
+  if (s < 60) return s+"s ago";
+  const m = Math.round(s/60); return m+"m ago";
+}
+function sameDay(t){
+  const d = new Date(t), n = new Date();
+  return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate();
+}
+
+function heroPick(){
+  const now = Date.now();
+  const recent = LIVE.filter(r => now - ts(r) <= RECENT_WINDOW && (+r.confidence) >= FLOOR);
+  if (!recent.length) return null;
+  const threats = recent.filter(r => info(r.species).kind === "threat");
+  const pool = threats.length ? threats : recent;
+  const agg = {};
+  pool.forEach(r => {
+    const a = agg[r.species] || (agg[r.species] = {sum:0, best:r});
+    a.sum += (+r.confidence);
+    if ((+r.confidence) > (+a.best.confidence)) a.best = r;
+  });
+  return Object.values(agg).sort((a,b)=>b.sum-a.sum)[0].best;
+}
+
+function renderHero(){
+  const hero = $("hero");
+  const r = heroPick();
+  if (!r){
+    if (lastHeroKey !== null){
+      hero.className = "hero idle";
+      hero.innerHTML =
+        '<div class="blob"><div class="b"></div><div class="ic">👂</div></div>'+
+        '<div><div class="idle-t">Listening for the forest…</div>'+
+        '<div class="idle-s">The node is awake and waiting for a sound.</div></div>'+
+        '<div class="idle-hint">🔊 Play a sound near the mic</div>';
+      lastHeroKey = null;
+    }
+    return;
+  }
+  const nfo = info(r.species);
+  const acc = accentFor(nfo);
+  const key = r.species + "@" + ts(r);
+  const pct = Math.round((+r.confidence) * 100);
+  hero.style.setProperty("--acc", acc);
+  hero.className = "hero " + (nfo.kind === "threat" ? "threat" : "species");
+  const eyebrow = nfo.kind === "threat" ? "⚠ Threat detected" : "Wildlife detected";
+  const nodeName = (LABELS.nodes[r.device_id] && LABELS.nodes[r.device_id].name) || r.device_id || "node";
+  hero.innerHTML =
+    '<div class="icwrap"><div class="b"><span class="em">'+(nfo.icon||"•")+'</span></div></div>'+
+    '<div class="detail">'+
+      '<span class="eyebrow">'+eyebrow+'</span>'+
+      '<div class="name">'+nfo.display+'</div>'+
+      '<div class="meta">'+nodeName+' · '+ago(ts(r))+'</div>'+
+      (nfo.kind==="threat" && nfo.action ? '<div class="action">⚑ '+nfo.action+'</div>' : '')+
+    '</div>'+
+    '<div class="conf"><div class="v">'+pct+'%</div><div class="l">confidence</div></div>';
+  if (key !== lastHeroKey){ hero.classList.remove("pop"); void hero.offsetWidth; hero.classList.add("pop"); }
+  lastHeroKey = key;
+}
+
+function renderStats(){
+  const today = LIVE.filter(r => sameDay(ts(r)));
+  const sp = today.filter(r => info(r.species).kind==="species").length;
+  const th = today.filter(r => info(r.species).kind==="threat").length;
+  $("stAll").textContent = today.length;
+  $("stSpecies").textContent = sp;
+  $("stThreat").textContent = th;
+}
+
+function renderRecent(){
+  const box = $("recent");
+  const seen = new Set(); const rows = [];
+  for (const r of [...LIVE].sort((a,b)=>ts(b)-ts(a))){
+    const k = r.species + "|" + Math.round(ts(r)/4000);  // collapse rapid repeats
+    if (seen.has(k)) continue; seen.add(k); rows.push(r);
+    if (rows.length >= 6) break;
+  }
+  if (!rows.length){ box.innerHTML = '<div class="empty">Nothing yet — play a call or a chainsaw clip.</div>'; return; }
+  box.innerHTML = rows.map(r=>{
+    const nfo = info(r.species), acc = accentFor(nfo);
+    const tag = nfo.kind==="threat" ? "Threat" : "Wildlife";
+    return '<div class="chip" style="--acc:'+acc+'">'+
+      '<span class="e">'+(nfo.icon||"•")+'</span>'+
+      '<span class="sp"><span class="nm">'+nfo.display+'</span></span>'+
+      '<span class="tg">'+tag+'</span>'+
+      '<span class="tm">'+ago(ts(r))+'</span></div>';
+  }).join("");
+}
+
+function renderStatus(nodes){
+  const online = Object.values(nodes||{}).some(n=>n.online);
+  const el = $("status");
+  el.className = "pill" + (online ? " on" : "");
+  $("statusText").textContent = online ? "Listening" : "Waiting for node";
+}
+
+function renderAll(nodes){ renderHero(); renderStats(); renderRecent(); if(nodes) renderStatus(nodes); }
+
+async function boot(){
+  try{
+    const b = await (await fetch(API.bootstrap)).json();
+    LABELS = b.labels || LABELS;
+    LIVE = (b.live || []);
+    renderAll(b.nodes);
+  }catch(e){ $("statusText").textContent = "Server not reachable"; }
+  tick();
+  setInterval(tick, 1200);
+  setInterval(()=>{ renderHero(); renderRecent(); }, 1000); // keep "x s ago" / idle fresh
+}
+async function tick(){
+  try{
+    const d = await (await fetch(API.live)).json();
+    LIVE = d.live || LIVE;
+    renderAll(d.nodes);
+  }catch(e){ /* keep last view on a blip */ }
+}
+boot();
+</script>
+</body></html>
