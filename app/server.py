@@ -249,6 +249,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._file(STATIC / "index.html", "text/html; charset=utf-8")
         if path == "/glance":
             return self._file(STATIC / "glance.html", "text/html; charset=utf-8")
+        if path == "/listen":
+            # In-browser detector: teammates open this, allow the mic, and their
+            # own device runs the models and posts detections to the shared feed.
+            return self._file(STATIC / "listen.html", "text/html; charset=utf-8")
         if path.startswith("/static/"):
             f = (STATIC / path[len("/static/"):]).resolve()
             if STATIC.resolve() in f.parents and f.is_file():

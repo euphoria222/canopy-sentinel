@@ -19,3 +19,6 @@ __pycache__/
 *.pyc
 *.pyo
 .DS_Store
+
+# in-browser detector test fixture (generated)
+app/static/models/_test_*.bin

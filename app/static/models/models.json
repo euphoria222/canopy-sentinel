@@ -1,0 +1,81 @@
+{
+  "sr": 32000,
+  "win_samples": 96000,
+  "hop_samples": 48000,
+  "min_tail": 48000,
+  "n_fft": 1024,
+  "hop_length": 320,
+  "t_frames": 300,
+  "n_mels": 128,
+  "log_offset": 1e-10,
+  "mel_fb": "/static/models/mel_fb.bin",
+  "mel_shape": [
+    513,
+    128
+  ],
+  "thr_scale": 0.85,
+  "gate_rms": 0.006,
+  "mute": [
+    "human_voice"
+  ],
+  "cross_domain_min": 0.85,
+  "cross_domain_margin": 0.25,
+  "models": [
+    {
+      "model_version": "biodiversity_v1",
+      "onnx": "/static/models/canopy_sentinel_biodiversity_v1.onnx",
+      "input_name": "audio_spectrogram",
+      "classes": [
+        "indianpeafowl",
+        "junglebabbler",
+        "asiancommontoad",
+        "whitethroatedkingfisher",
+        "redventedbulbul",
+        "coppersmithbarbet"
+      ],
+      "display": {
+        "indianpeafowl": "Indian Peafowl",
+        "junglebabbler": "Jungle Babbler",
+        "asiancommontoad": "Asian Common Toad",
+        "whitethroatedkingfisher": "White-throated Kingfisher",
+        "redventedbulbul": "Red-vented Bulbul",
+        "coppersmithbarbet": "Coppersmith Barbet"
+      },
+      "mean": -8.621765806877244,
+      "std": 22.34741320121688,
+      "f1": {
+        "indianpeafowl": 0.15,
+        "junglebabbler": 0.13,
+        "asiancommontoad": 0.29,
+        "whitethroatedkingfisher": 0.65,
+        "redventedbulbul": 0.16,
+        "coppersmithbarbet": 0.59
+      }
+    },
+    {
+      "model_version": "threats_v1",
+      "onnx": "/static/models/canopy_sentinel_threats_v1.onnx",
+      "input_name": "audio_spectrogram",
+      "classes": [
+        "chainsaw",
+        "gunshot",
+        "vehicle",
+        "human_voice"
+      ],
+      "display": {
+        "chainsaw": "Chainsaw",
+        "gunshot": "Gunshot",
+        "vehicle": "Vehicle",
+        "human_voice": "Human Voice"
+      },
+      "mean": -12.564728190097561,
+      "std": 28.21554844359529,
+      "f1": {
+        "chainsaw": 0.31,
+        "gunshot": 0.49,
+        "vehicle": 0.21,
+        "human_voice": 0.46
+      }
+    }
+  ]
+}
