@@ -16,8 +16,9 @@
     "coppersmithbarbet":      {"display": "Coppersmith Barbet",      "icon": "🐦", "color": "#2a9d3c"}
   },
   "nodes": {
-    "node-01": {"name": "Node-01", "zone": "East Boundary", "x": 0.72, "y": 0.38},
-    "node-02": {"name": "Node-02", "zone": "Riverbed",      "x": 0.40, "y": 0.62},
-    "node-03": {"name": "Node-03", "zone": "North Gate",    "x": 0.30, "y": 0.22}
+    "parita":  {"name": "Parita",  "zone": "East Boundary", "x": 0.72, "y": 0.38},
+    "riddhi":  {"name": "Riddhi",  "zone": "Riverbed",      "x": 0.40, "y": 0.62},
+    "harshit": {"name": "Harshit", "zone": "North Gate",    "x": 0.30, "y": 0.22},
+    "tanya":   {"name": "Tanya",   "zone": "South Ridge",   "x": 0.62, "y": 0.78}
   }
 }
