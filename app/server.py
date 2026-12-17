@@ -298,8 +298,6 @@ class Handler(BaseHTTPRequestHandler):
             sp = b.get("species", "")
             if sp not in LABELS["species"] and sp not in LABELS["threat"]:
                 return self._json(400, {"ok": False, "error": "unknown label"})
-            if clip_for(sp) is None:
-                return self._json(404, {"ok": False, "error": "no clip bundled for " + sp})
             if sp in _playing:
                 return self._json(200, {"ok": True, "already_playing": True})
             _playing.add(sp)

@@ -22,3 +22,6 @@ __pycache__/
 
 # in-browser detector test fixture (generated)
 app/static/models/_test_*.bin
+
+# downloaded demo audio (local only)
+demo_sounds/
